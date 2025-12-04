@@ -1,0 +1,1967 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex College</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.5;
+        }
+
+        .container {
+            display: flex;
+            overflow: hidden;
+            flex-direction: column;
+            align-items: center;
+            padding-bottom: 1.25rem;
+            background-color: white;
+        }
+
+        /* Header Navigation */
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2.5rem;
+            align-self: stretch;
+            padding: 0.875rem 1rem 0.875rem 5rem;
+            width: 100%;
+            font-weight: 500;
+            text-align: center;
+            color: white;
+            background-color: #52525b;
+        }
+
+        .nav-menu {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2.5rem;
+            align-self: flex-start;
+            font-size: 1.25rem;
+        }
+
+        .nav-item {
+            flex-grow: 1;
+        }
+
+        .nav-item:first-child {
+            flex-grow: 1;
+        }
+
+        .nav-item:not(:first-child) {
+            flex-basis: auto;
+        }
+
+        .apply-btn {
+            display: flex;
+            gap: 0.625rem;
+            justify-content: right;
+            align-items: right;
+            padding: 0.375rem 1.25rem 0.375rem 1.5rem;
+            font-size: 1rem;
+            background-color: #7f1d1d;
+            border-radius: 0.375rem;
+            min-height: 30px;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            position: relative;
+            flex-direction: column;
+            align-items: center;
+            align-self: stretch;
+            padding: 3.5rem 5rem 7rem;
+            width: 100%;
+            font-size: 1rem;
+            font-weight: 500;
+            text-align: center;
+            color: white;
+            min-height: 812px;
+        }
+
+        .hero-bg {
+            object-fit: cover;
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .hero-content {
+            position: relative;
+            margin-bottom: 0;
+            max-width: 100%;
+            width: 466px;
+        }
+
+        .hero-logo {
+            object-fit: contain;
+            margin-left: 1.5rem;
+            max-width: 100%;
+            aspect-ratio: 4.93;
+            width: 359px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.25rem;
+            align-items: flex-start;
+            margin-top: 528px;
+            max-width: 100%;
+        }
+
+        .hero-btn {
+            display: flex;
+            gap: 0.625rem;
+            justify-content: center;
+            align-items: center;
+            padding: 0.75rem 2.5rem;
+            border-radius: 0.375rem;
+        }
+
+        .card-text {
+            margin: 30px;
+        }
+
+        .hero-btn-primary {
+            background-color: #7f1d1d;
+        }
+
+        .hero-btn-secondary {
+            background-color: #52525b;
+        }
+
+        /* Academic Programs Section */
+        .programs-section {
+            display: flex;
+            flex-direction: column;
+            align-self: flex-end;
+            margin-top: 10rem;
+            margin-right: 3.5rem;
+            width: 100%;
+            text-align: center;
+            max-width: 1087px;
+        }
+
+        .programs-title {
+            display: flex;
+            gap: 0.75rem;
+            align-self: center;
+            max-width: 100%;
+            font-size: 2.25rem;
+            color: #f97316;
+            white-space: nowrap;
+            width: 398px;
+        }
+
+        .programs-title-academic {
+            flex-grow: 1;
+            flex-shrink: 1;
+            align-self: flex-start;
+            font-weight: 500;
+            width: 146px;
+        }
+
+        .programs-title-programs {
+            flex-grow: 1;
+            flex-shrink: 1;
+            font-weight: 700;
+            width: 167px;
+        }
+
+        .programs-description {
+            align-self: flex-start;
+            margin-top: 0.5rem;
+            font-size: 1.5rem;
+            color: #52525b;
+        }
+
+        .programs-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-self: flex-end;
+            margin-top: 7rem;
+            max-width: 100%;
+            font-size: 1.875rem;
+            font-weight: 500;
+            white-space: nowrap;
+            width: 567px;
+        }
+
+        .tab {
+            display: flex;
+            flex: 1 1 auto;
+            gap: 0.625rem;
+            justify-content: center;
+            align-items: center;
+            padding: 0.75rem;
+            min-height: 58px;
+        }
+
+        .tab-active {
+            color: white;
+            background-color: #7f1d1d;
+        }
+
+        .tab-inactive {
+            color: #0a0a0a;
+            background-color: #e5e5e5;
+            border: 1px solid #a8a29e;
+        }
+
+        /* Program Cards */
+        .programs-grid {
+            margin-top: 3rem;
+            width: 100%;
+            max-width: 1400px;
+        }
+
+        .programs-row {
+            display: flex;
+            gap: 1.25rem;
+        }
+
+        .program-card-main {
+            width: 41%;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            padding: 2.5rem 18rem 0 2.5rem;
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: black;
+            min-height: 480px;
+        }
+
+        .program-card-bg {
+            object-fit: cover;
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .program-card-content {
+            display: flex;
+            position: relative;
+            z-index: 10;
+            flex-direction: column;
+            padding: 0.rem 2.25rem;
+            width: 500px;
+            top: 250px;
+            background-color: #f5f5f5;
+        }
+
+        .program-card-title {
+            align-self: flex-start;
+            font-size: 32px;
+            color: #52525b;
+        }
+
+        .program-card-subtitle {
+            margin-top: 0.375rem;
+            font-size: 2.25rem;
+            color: #52525b;
+
+        }
+
+        .program-card-description {
+            margin-top: 0.5rem;
+        }
+
+        .program-card-link {
+            display: flex;
+            gap: 1.25rem;
+            align-self: flex-start;
+            margin-top: 3.5rem;
+        }
+
+        .program-card-link img {
+            object-fit: contain;
+            flex-shrink: 0;
+            align-self: flex-start;
+            aspect-ratio: 1;
+            width: 23px;
+        }
+
+        .program-image {
+            margin-left: 1.25rem;
+            width: 20%;
+            object-fit: contain;
+            flex-grow: 1;
+            flex-shrink: 0;
+            max-width: 100%;
+            aspect-ratio: 0.55;
+            width: 265px;
+        }
+
+        /* Numbers Section */
+        .numbers-section {
+            margin-top: 24rem;
+        }
+
+        .numbers-title {
+            display: flex;
+            gap: 0.625rem;
+            width: 20rem;
+            max-width: 100%;
+            font-size: 2.25rem;
+            text-align: center;
+            color: #f97316;
+        }
+
+        .numbers-title-apex {
+            flex-grow: 1;
+            font-weight: 500;
+        }
+
+        .numbers-title-numbers {
+            flex-grow: 1;
+            flex-shrink: 1;
+            font-weight: 700;
+            width: 147px;
+        }
+
+        .numbers-description {
+            margin-top: 0.625rem;
+            font-size: 1.5rem;
+            text-align: center;
+            color: #52525b;
+        }
+
+        .numbers-grid {
+            margin-top: 5rem;
+            width: 100%;
+            max-width: 1400px;
+        }
+
+        .numbers-row {
+            display: flex;
+            gap: 1.25rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .number-card {
+            width: 33.333%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 7rem 1.75rem 2.5rem;
+            width: 100%;
+            font-weight: 500;
+            text-align: center;
+            color: white;
+            background-color: #7f1d1d;
+            min-height: 305px;
+        }
+
+        .number-card-number {
+            font-size: 2.25rem;
+        }
+
+        .number-card-title {
+            margin-top: 1.5rem;
+            font-size: 1.875rem;
+        }
+
+        .number-card-description {
+            margin-top: 1.5rem;
+            font-size: 1.25rem;
+        }
+
+        .number-card-icon {
+            object-fit: contain;
+            position: absolute;
+            z-index: 0;
+            align-self: flex-start;
+            width: 1.5rem;
+            height: 1.5rem;
+            aspect-ratio: 1;
+            left: 214px;
+            top: 51px;
+        }
+
+        /* Scholarship Section */
+        .scholarship-section {
+            margin-top: 12rem;
+            width: 100%;
+            max-width: 1396px;
+        }
+
+        .scholarship-row {
+            display: flex;
+            gap: 1.25rem;
+            margin: 0px 100px;
+        }
+
+        .scholarship-info {
+            width: 32%;
+        }
+
+        .scholarship-title {
+            display: flex;
+            font-size: 32px;
+            text-align: left;
+            color: #f97316;
+        }
+
+        .scholarship-title-scholarship {
+            flex: auto;
+            font-weight: 600;
+        }
+
+        .scholarship-title-program {
+            flex-grow: 1;
+            flex-shrink: 1;
+            font-weight: 700;
+            width: 145px;
+        }
+
+        .scholarship-description {
+            margin-top: 20px;
+            font-size: 22px;
+            color: #52525b;
+            line-height: 26px;
+
+        }
+
+        .scholarship-cards {
+            margin-left: 1.25rem;
+            width: 68%;
+        }
+
+        .scholarship-cards-row {
+            display: flex;
+            gap: 1.25rem;
+        }
+
+        .scholarship-card {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 20px;
+            width: 100%;
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: white;
+            height: 300px;
+        }
+
+        .scholarship-card-merit {
+            background-color: #7f1d1d;
+            width: 100%;
+        }
+
+        .scholarship-card-career {
+            background-color: #52525b;
+            padding-right: 0.5rem;
+            height: 300px;
+        }
+
+        .scholarship-card-title {
+            font-size: 2.25rem;
+        }
+
+        .scholarship-card-description {
+            align-self: stretch;
+            margin-top: 20px;
+            font-size: 20px;
+        }
+
+        .scholarship-card-link {
+            display: flex;
+            gap: 1rem;
+            margin-top: 52px;
+            text-align: center;
+        }
+
+        .career-read-more {
+            margin-top: 32px;
+        }
+
+        .scholarship-card-link img {
+            object-fit: contain;
+            flex-shrink: 0;
+            margin: auto 0;
+            aspect-ratio: 1;
+            width: 23px;
+        }
+
+        /* Adventure Section */
+        .adventure-section {
+            margin-top: 12rem;
+        }
+
+        .adventure-title {
+            display: flex;
+            gap: 0.375rem;
+            max-width: 100%;
+            font-size: 2.25rem;
+            text-align: center;
+            color: #f97316;
+            width: 422px;
+        }
+
+        .adventure-title-your {
+            flex-grow: 1;
+            font-weight: 500;
+        }
+
+        .adventure-title-adventure {
+            flex-grow: 1;
+            flex-shrink: 1;
+            font-weight: 700;
+            width: 177px;
+        }
+
+        .adventure-grid {
+            display: flex;
+            flex-direction: column;
+            align-self: stretch;
+            padding: 0 100px;
+            margin-top: 2.75rem;
+            width: 100%;
+        }
+
+        .adventure-row {
+            display: flex;
+            gap: 1.25rem;
+            align-self: flex-start;
+        }
+
+        .adventure-card {
+            width: 25%;
+            flex-grow: 1;
+            padding-bottom: 1.5rem;
+            width: 100%;
+            font-weight: 500;
+            color: white;
+            border: 1px solid #52525b;
+        }
+
+        .adventure-card-gray {
+            background-color: #52525b;
+        }
+
+        .adventure-card-red {
+            background-color: #7f1d1d;
+        }
+
+        .adventure-card img {
+            object-fit: contain;
+            width: 100%;
+            aspect-ratio: 1.09;
+        }
+
+        .adventure-card-content {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 1.25rem;
+            margin-top: 1.25rem;
+            width: 100%;
+        }
+
+        .adventure-card-title {
+            font-size: 1.5rem;
+        }
+
+        .adventure-card-description {
+            margin-top: 1.5rem;
+            font-size: 1.125rem;
+        }
+
+        .adventure-card-link {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1.75rem;
+            font-size: 1.25rem;
+        }
+
+        .adventure-card-link img {
+            object-fit: contain;
+            flex-shrink: 0;
+            align-self: flex-start;
+            aspect-ratio: 1;
+            width: 23px;
+        }
+
+        /* University Partner Section */
+        .partner-section {
+            margin-top: 6rem;
+        }
+
+        .partner-row {
+            display: flex;
+            gap: 1.25rem;
+        }
+
+        .partner-info {
+            width: 50%;
+            display: flex;
+            flex-direction: column;
+            align-self: stretch;
+            margin: auto 0px auto 100px;
+            width: 100%;
+        }
+
+        .partner-title {
+            display: flex;
+            gap: 0.625rem;
+            align-items: center;
+            align-self: flex-start;
+            font-size: 2.25rem;
+            text-align: center;
+            color: #f97316;
+            white-space: nowrap;
+        }
+
+        .partner-title-university {
+            align-self: stretch;
+            margin: auto 0;
+            font-weight: 500;
+        }
+
+        .partner-title-partner {
+            align-self: stretch;
+            margin: auto 0;
+            font-weight: 700;
+        }
+
+        .partner-description {
+            margin-top: 1.25rem;
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: #52525b;
+        }
+
+        .partner-image {
+            margin-left: 1.25rem;
+            width: 50%;
+            object-fit: contain;
+            flex-grow: 1;
+            aspect-ratio: 1.31;
+        }
+
+        /* News Section */
+        .news-section {
+            margin-top: 10rem;
+        }
+
+        .news-title {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.625rem;
+            align-self: center;
+            max-width: 100%;
+            font-size: 2.25rem;
+            text-align: center;
+            color: #f97316;
+            width: 482px;
+        }
+
+        .news-title-latest {
+            font-weight: 500;
+        }
+
+        .news-title-news {
+            flex: auto;
+            font-weight: 700;
+            width: 315px;
+        }
+
+        .news-description {
+            align-self: center;
+            margin-top: 0.5rem;
+            font-size: 1.5rem;
+            text-align: center;
+            color: #52525b;
+        }
+
+        .news-grid {
+            margin-top: 6rem;
+            width: 100%;
+            max-width: 1400px;
+        }
+
+        .news-row {
+            display: flex;
+            gap: 1.25rem;
+        }
+
+        .news-card {
+            width: 25%;
+            flex-grow: 1;
+            padding: 1px 0 4rem;
+            width: 100%;
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: #fdf2f8;
+            border: 1px solid #52525b;
+        }
+
+        .news-card-red {
+            background-color: #7f1d1d;
+        }
+
+        .news-card-gray {
+            background-color: #52525b;
+        }
+
+        .news-card-header {
+            display: flex;
+            flex-shrink: 0;
+            max-width: 100%;
+            background-color: #d4d4d8;
+            height: 34px;
+            width: 333px;
+        }
+
+        .news-card img {
+            object-fit: contain;
+            width: 100%;
+        }
+
+        .news-card-content {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 1.25rem;
+            width: 100%;
+        }
+
+        .news-card-date {
+            display: flex;
+            gap: 0.5rem;
+            text-align: center;
+        }
+
+        .news-card-date img {
+            object-fit: contain;
+            flex-shrink: 0;
+            width: 1.5rem;
+            aspect-ratio: 1;
+        }
+
+        .news-card-title {
+            margin-top: 1.5rem;
+        }
+
+        .news-card-description {
+            margin-top: 1.5rem;
+            font-size: 1rem;
+        }
+
+        .news-btn {
+            display: flex;
+            gap: 0.625rem;
+            justify-content: center;
+            align-items: center;
+            padding: 0.75rem 2.5rem;
+            margin-top: 3rem;
+            font-size: 1rem;
+            font-weight: 500;
+            text-align: center;
+            color: white;
+            border-radius: 0.375rem;
+            background-color: #a3a3a3;
+        }
+
+        .news-btn img {
+            object-fit: contain;
+            flex-shrink: 0;
+            align-self: stretch;
+            margin: auto 0;
+            aspect-ratio: 1;
+            width: 23px;
+        }
+
+        /* Learning Partners Section */
+        .partners-section {
+            margin-top: 20rem;
+        }
+
+        .partners-title {
+            display: flex;
+            gap: 0.875rem;
+            max-width: 100%;
+            font-size: 2.25rem;
+            text-align: center;
+            color: #f97316;
+            width: 454px;
+        }
+
+        .partners-title-our {
+            font-weight: 500;
+        }
+
+        .partners-title-learning {
+            flex: auto;
+            font-weight: 700;
+            width: 100%;
+        }
+
+        .partners-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2.5rem;
+            align-items: flex-start;
+            margin-top: 3rem;
+            width: 100%;
+            font-size: 2.25rem;
+            font-weight: 500;
+            color: #f97316;
+            max-width: 1333px;
+        }
+
+        .partner-block {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            align-items: flex-start;
+        }
+
+        .partner-block-tech {
+            align-self: flex-start;
+        }
+
+        .partner-block-happen {
+            align-self: flex-end;
+            margin-top: 11rem;
+        }
+
+        .partner-block-title {
+            text-align: center;
+        }
+
+        .partner-block-subtitle {
+            margin-top: 0.5rem;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .partner-block img {
+            object-fit: contain;
+            margin-top: 1.25rem;
+            max-width: 100%;
+        }
+
+        .partner-block-description {
+            align-self: stretch;
+            margin-top: 2.75rem;
+            font-size: 1.5rem;
+            color: #52525b;
+        }
+
+        /* Overview Section */
+        .overview-section {
+            margin-top: 14rem;
+        }
+
+        .overview-title {
+            font-size: 2.25rem;
+            font-weight: 500;
+            text-align: center;
+            color: #f97316;
+        }
+
+        .overview-subtitle {
+            margin-top: 0.25rem;
+            font-size: 2.25rem;
+            font-weight: 700;
+            text-align: center;
+            color: #f97316;
+        }
+
+        .overview-divider {
+            display: flex;
+            z-index: 10;
+            align-self: stretch;
+            margin-top: 4rem;
+            width: 100%;
+            background-color: #7f1d1d;
+            min-height: 30px;
+        }
+
+        .overview-gallery {
+            align-self: stretch;
+            width: 100%;
+        }
+
+        .overview-row {
+            display: flex;
+            gap: 1.25rem;
+        }
+
+        .overview-col-main {
+            width: 71%;
+        }
+
+        .overview-col-side {
+            margin-left: 1.25rem;
+            width: 29%;
+            display: flex;
+            flex-grow: 1;
+        }
+
+        .overview-image {
+            object-fit: contain;
+            flex-grow: 1;
+            width: 100%;
+        }
+
+        .overview-image-tall {
+            object-fit: contain;
+            flex-grow: 1;
+            flex-shrink: 0;
+            aspect-ratio: 0.67;
+            flex-basis: 0;
+            width: fit-content;
+        }
+
+        .overview-image-thin {
+            object-fit: contain;
+            flex-shrink: 0;
+            aspect-ratio: 0.09;
+            width: 50px;
+        }
+
+        .overview-divider-bottom {
+            display: flex;
+            align-self: stretch;
+            width: 100%;
+            background-color: #7f1d1d;
+            min-height: 30px;
+        }
+
+        /* Alumni Section */
+        .alumni-section {
+            margin-top: 12rem;
+        }
+
+        .alumni-title {
+            display: flex;
+            gap: 0.75rem;
+            max-width: 100%;
+            font-size: 2.25rem;
+            text-align: center;
+            color: #f97316;
+            white-space: nowrap;
+            width: 227px;
+        }
+
+        .alumni-title-our {
+            flex-grow: 1;
+            font-weight: 500;
+        }
+
+        .alumni-title-alumni {
+            flex-grow: 1;
+            flex-shrink: 1;
+            font-weight: 700;
+            width: 125px;
+        }
+
+        .alumni-content {
+            display: flex;
+            position: relative;
+            flex-direction: column;
+            align-items: flex-end;
+            padding: 16rem 5rem 6rem;
+            margin-top: 2.5rem;
+            width: 100%;
+            max-width: 1286px;
+            min-height: 535px;
+        }
+
+        .alumni-bg {
+            object-fit: cover;
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .alumni-icon-1 {
+            object-fit: contain;
+            margin-right: 5rem;
+            aspect-ratio: 1.15;
+            width: 15px;
+        }
+
+        .alumni-icon-2 {
+            object-fit: contain;
+            margin-top: 9rem;
+            margin-bottom: 0;
+            width: 1rem;
+            aspect-ratio: 1.07;
+        }
+
+        .alumni-logos {
+            object-fit: contain;
+            margin-top: 1.25rem;
+            width: 100%;
+            max-width: 1280px;
+            aspect-ratio: 3.03;
+        }
+
+        /* Footer */
+        .footer {
+            align-self: stretch;
+            padding: 5rem;
+            margin-top: 4rem;
+            width: 100%;
+            background-color: #52525b;
+        }
+
+        .footer-row {
+            display: flex;
+            gap: 1.25rem;
+        }
+
+        .footer-col-left {
+            width: 50%;
+        }
+
+        .footer-col-right {
+            margin-left: 1.25rem;
+            width: 50%;
+        }
+
+        .footer-info {
+            display: flex;
+            gap: 1.25rem;
+        }
+
+        .footer-main {
+            width: 71%;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            font-size: 1.25rem;
+            color: white;
+        }
+
+        .footer-logo {
+            object-fit: contain;
+            max-width: 100%;
+            aspect-ratio: 2.86;
+            width: 257px;
+        }
+
+        .footer-address {
+            margin-top: 2.5rem;
+            text-align: center;
+        }
+
+        .footer-contact-btn {
+            padding: 0.75rem 2.5rem 1.25rem;
+            margin-top: 2rem;
+            font-weight: 500;
+            text-align: center;
+            background-color: #7f1d1d;
+        }
+
+        .footer-contact-info {
+            align-self: stretch;
+            margin-top: 2rem;
+            font-weight: 500;
+        }
+
+        .footer-links {
+            margin-left: 1.25rem;
+            width: 29%;
+            display: flex;
+            flex-direction: column;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: white;
+        }
+
+        .footer-links-title {
+            align-self: flex-start;
+            text-align: center;
+        }
+
+        .footer-links-list {
+            margin-top: 1.5rem;
+        }
+
+        .footer-links-list a {
+            font-weight: 400;
+            text-decoration: underline;
+            color: white;
+        }
+
+        .footer-right-content {
+            margin-top: 0.5rem;
+        }
+
+        .footer-right-row {
+            display: flex;
+            gap: 1.25rem;
+        }
+
+        .footer-right-links {
+            width: 63%;
+            margin-top: 2.5rem;
+            font-size: 1.25rem;
+            color: white;
+        }
+
+        .footer-right-links a {
+            text-decoration: underline;
+            color: white;
+        }
+
+        .footer-social {
+            margin-left: 1.25rem;
+            width: 37%;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: white;
+        }
+
+        .footer-social-title {
+            margin-left: 1rem;
+        }
+
+        .footer-social img {
+            object-fit: contain;
+            margin-top: 0.75rem;
+            width: 1rem;
+            aspect-ratio: 1;
+        }
+
+        .footer-copyright {
+            margin-top: 1.25rem;
+            font-size: 1.25rem;
+            font-weight: 500;
+            text-align: center;
+            color: #737373;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header {
+                padding-left: 1.25rem;
+            }
+
+            .hero {
+                padding: 6rem 1.25rem;
+            }
+
+            .hero-logo {
+                margin-left: 0.625rem;
+            }
+
+            .hero-buttons {
+                margin-top: 2.5rem;
+            }
+
+            .hero-btn {
+                padding: 0.75rem 1.25rem;
+            }
+
+            .programs-section {
+                margin-top: 2.5rem;
+                margin-right: 0.625rem;
+            }
+
+            .programs-tabs {
+                margin-top: 2.5rem;
+            }
+
+            .programs-row {
+                flex-direction: column;
+                gap: 1.25rem;
+            }
+
+            .program-card-main {
+                width: 100%;
+                margin-top: 1.25rem;
+                padding: 6rem 1.25rem;
+            }
+
+            .program-image {
+                width: 100%;
+                margin-top: 1.25rem;
+            }
+
+            .numbers-section {
+                margin-top: 2.5rem;
+            }
+
+            .numbers-row {
+                flex-direction: column;
+                gap: 1.25rem;
+            }
+
+            .number-card {
+                width: 100%;
+                margin-top: 1.25rem;
+                padding: 6rem 1.25rem 2.5rem;
+            }
+
+            .scholarship-section {
+                margin-top: 2.5rem;
+            }
+
+            .scholarship-row {
+                flex-direction: column;
+                gap: 1.25rem;
+            }
+
+            .scholarship-info {
+                width: 100%;
+                margin-top: 2.25rem;
+            }
+
+            .scholarship-cards {
+                width: 100%;
+                margin-left: 0;
+                margin-top: 2.25rem;
+            }
+
+            .scholarship-cards-row {
+                flex-direction: column;
+                gap: 1.25rem;
+            }
+
+            .scholarship-card {
+                width: 100%;
+                margin-top: 1rem;
+                padding: 2.25rem 1.25rem;
+            }
+
+            .adventure-section {
+                margin-top: 2.5rem;
+            }
+
+            .adventure-row {
+                flex-direction: column;
+                gap: 1.25rem;
+            }
+
+            .adventure-card {
+                width: 100%;
+                margin-top: 1.25rem;
+            }
+
+            .partner-section {
+                margin-top: 2.5rem;
+            }
+
+            .partner-row {
+                flex-direction: column;
+                gap: 1.25rem;
+            }
+
+            .partner-info {
+                width: 100%;
+                margin-top: 2.5rem;
+            }
+
+            .partner-image {
+                width: 100%;
+                margin-left: 0;
+                margin-top: 2.25rem;
+            }
+
+            .news-section {
+                margin-top: 2.5rem;
+            }
+
+            .news-row {
+                flex-direction: column;
+                gap: 1.25rem;
+            }
+
+            .news-card {
+                width: 100%;
+                margin-top: 1.25rem;
+            }
+
+            .news-btn {
+                margin-top: 2.5rem;
+                padding: 0.75rem 1.25rem;
+            }
+
+            .partners-section {
+                margin-top: 2.5rem;
+            }
+
+            .partners-content {
+                flex-direction: column;
+                gap: 1.25rem;
+            }
+
+            .partner-block {
+                width: 100%;
+                margin-top: 2.25rem;
+            }
+
+            .partner-block-happen {
+                margin-top: 2.5rem;
+            }
+
+            .overview-section {
+                margin-top: 2.5rem;
+            }
+
+            .overview-divider {
+                margin-top: 2.5rem;
+            }
+
+            .overview-row {
+                flex-direction: column;
+                gap: 1.25rem;
+            }
+
+            .overview-col-main {
+                width: 100%;
+                margin-top: 1.25rem;
+            }
+
+            .overview-col-side {
+                width: 100%;
+                margin-left: 0;
+                margin-top: 1.25rem;
+            }
+
+            .overview-image-thin {
+                display: none;
+            }
+
+            .alumni-section {
+                margin-top: 2.5rem;
+            }
+
+            .alumni-content {
+                padding: 6rem 1.25rem;
+            }
+
+            .alumni-icon-1 {
+                margin-right: 0.625rem;
+            }
+
+            .alumni-icon-2 {
+                margin-top: 2.5rem;
+                margin-bottom: 0.625rem;
+            }
+
+            .footer {
+                padding: 1.25rem;
+                margin-top: 2.5rem;
+            }
+
+            .footer-row {
+                flex-direction: column;
+                gap: 1.25rem;
+            }
+
+            .footer-col-left {
+                width: 100%;
+                margin-top: 2.5rem;
+            }
+
+            .footer-col-right {
+                width: 100%;
+                margin-left: 0;
+                margin-top: 2.5rem;
+            }
+
+            .footer-info {
+                flex-direction: column;
+                gap: 1.25rem;
+            }
+
+            .footer-main {
+                width: 100%;
+                margin-top: 1.25rem;
+                padding: 0 1.25rem;
+            }
+
+            .footer-links {
+                width: 100%;
+                margin-left: 0;
+                margin-top: 2.5rem;
+            }
+
+            .footer-right-row {
+                flex-direction: column;
+                gap: 1.25rem;
+            }
+
+            .footer-right-links {
+                width: 100%;
+                margin-top: 2.5rem;
+                padding-left: 1.25rem;
+            }
+
+            .footer-social {
+                width: 100%;
+                margin-left: 0;
+                margin-top: 2.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header Navigation -->
+        <div class="header">
+            <div class="nav-menu">
+                <div class="nav-item">Programs</div>
+                <div class="nav-item">Student life</div>
+                <div class="nav-item">News & Events</div>
+                <div class="nav-item">About Us</div>
+                <div class="nav-item">Contact</div>
+            </div>
+            <div class="apply-btn">
+                <div>Apply Now</div>
+            </div>
+        </div>
+
+        <!-- Hero Section -->
+        <div class="hero">
+            <img src="https://api.builder.io/api/v1/image/assets/TEMP/d518edd56af99b248e4a2c8a767ec53d24f8a26d?placeholderIfAbsent=true&apiKey=4cce8622cbb44372b85cdc9d2d1f26d5"
+                class="hero-bg" alt="Hero background">
+            <div class="hero-content">
+                <img src="https://api.builder.io/api/v1/image/assets/TEMP/f6acf363a5c69a737f29b9fbd81bf2c50355c8ea?placeholderIfAbsent=true&apiKey=4cce8622cbb44372b85cdc9d2d1f26d5"
+                    class="hero-logo" alt="Apex College Logo">
+                <div class="hero-buttons">
+                    <div class="hero-btn hero-btn-primary">
+                        <div>Explore Programs</div>
+                    </div>
+                    <div class="hero-btn hero-btn-secondary">
+                        <div>Download Brochure</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Academic Programs Section -->
+        <div class="programs-section">
+            <div class="programs-title">
+                <div class="programs-title-academic">ACADEMIC</div>
+                <div class="programs-title-programs">PROGRAMS</div>
+            </div>
+            <div class="programs-description">
+                Our programs provide a harmonious blend of theory, <br>
+                hands-on experience, and observation-based learning,<br>
+                fostering interactive environments that transcend conventional classrooms.<br>
+            </div>
+            <div class="programs-tabs">
+                <div class="tab tab-active">
+                    <div>Undergraduate</div>
+                </div>
+                <div class="tab tab-inactive">
+                    <div>Postgraduate</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Program Cards -->
+        <div class="programs-grid">
+            <div class="programs-row">
+                <div class="program-card-main">
+                    <img src="https://api.builder.io/api/v1/image/assets/TEMP/2f4e5bce046977f8a94e0d950a1d5a09dd9bd431?placeholderIfAbsent=true&apiKey=4cce8622cbb44372b85cdc9d2d1f26d5"
+                        class="program-card-bg" alt="BBA Program">
+                    <div class="program-card-content">
+                        <div class="card-text">
+                            <div class="program-card-title">Bachelor in</div>
+                            <div class="program-card-subtitle">Business Administration</div>
+                            <div class="program-card-description">
+                                Secure your future with Apex's BBA program. Our expert faculty and comprehensive
+                                curriculum equip you with the skills to thrive in today's fast-paced business world.
+                            </div>
+                            <div class="program-card-link">
+                                <div>Read more</div>
+                                <img src="https://api.builder.io/api/v1/image/assets/TEMP/0fa60dc941804a169c95a2eb419fc5af09491495?placeholderIfAbsent=true&apiKey=4cce8622cbb44372b85cdc9d2d1f26d5"
+                                    alt="Arrow">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <img src="https://api.builder.io/api/v1/image/assets/TEMP/88d51d9bd3535327399d3fc953d001e25238dd6b?placeholderIfAbsent=true&apiKey=4cce8622cbb44372b85cdc9d2d1f26d5"
+                    class="program-image" alt="Program 1">
+                <img src="https://api.builder.io/api/v1/image/assets/TEMP/b1fe76fdc4700c5c4aebd570b5cc2491f829aec0?placeholderIfAbsent=true&apiKey=4cce8622cbb44372b85cdc9d2d1f26d5"
+                    class="program-image" alt="Program 2">
+                <img src="https://api.builder.io/api/v1/image/assets/TEMP/04254307c4229c09be00d5246d3635eed20f5727?placeholderIfAbsent=true&apiKey=4cce8622cbb44372b85cdc9d2d1f26d5"
+                    class="program-image" alt="Program 3">
+            </div>
+        </div>
+
+        <!-- Numbers Section -->
+        <div class="numbers-section">
+            <div class="numbers-title">
+                <div class="numbers-title-apex">APEX IN</div>
+                <div class="numbers-title-numbers">NUMBERS</div>
+            </div>
+            <div class="numbers-description">
+                From diverse student-led clubs to dedicated faculty, explore what makes Apex an ideal place for growth
+                and success.
+            </div>
+            <div class="numbers-grid">
+                <div class="numbers-row">
+                    <div class="number-card">
+                        <div class="number-card-number">6</div>
+                        <div class="number-card-title">Academic Programs</div>
+                        <div class="number-card-description">Comprehensive undergraduate degree</div>
+                    </div>
+                    <div class="number-card" style="position: relative;">
+                        <div class="number-card-number">10</div>
+                        <div class="number-card-title">Student Clubs</div>
+                        <div class="number-card-description">Comprehensive undergraduate degree</div>
+                    </div>
+                    <div class="number-card">
+                        <div class="number-card-number">18</div>
+                        <div class="number-card-title">Centers & Labs</div>
+                        <div class="number-card-description">State-of-the-art facilities</div>
+                    </div>
+                </div>
+                <div class="numbers-row">
+                    <div class="number-card">
+                        <div class="number-card-number">96%</div>
+                        <div class="number-card-title">Success Rate</div>
+                        <div class="number-card-description">Be industry ready with skills</div>
+                    </div>
+                    <div class="number-card">
+                        <div class="number-card-number">150</div>
+                        <div class="number-card-title">Faculty Members</div>
+                        <div class="number-card-description">Experience educators and researchers</div>
+                    </div>
+                    <div class="number-card">
+                        <div class="number-card-number">1,707</div>
+                        <div class="number-card-title">Students On Campus</div>
+                        <div class="number-card-description">Active Learning Community</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scholarship Section -->
+        <div class="scholarship-section">
+            <div class="scholarship-row">
+                <div class="scholarship-info">
+                    <div class="scholarship-title">
+                        <div class="scholarship-title-scholarship">SCHOLARSHIP</div>
+                        <div class="scholarship-title-program">PROGRAM</div>
+                    </div>
+                    <div class="scholarship-description">
+                        Discover the range of scholarships, <br>
+                        providing financial support<br>
+                        and access to quality education.
+                    </div>
+                </div>
+                <div class="scholarship-cards">
+                    <div class="scholarship-cards-row">
+                        <div class="scholarship-card scholarship-card-merit">
+                            <div class="scholarship-card-title">Merit Scholarship</div>
+                            <div class="scholarship-card-description">
+                                Assess your eligibility for<br>
+                                Apex's Merit-Based scholarships
+                            </div>
+                            <div class="scholarship-card-link">
+                                <div>Read More</div>
+                                <img src="https://api.builder.io/api/v1/image/assets/TEMP/04dd6c7030c949e52dc99e07e8be3753376318cf?placeholderIfAbsent=true&apiKey=4cce8622cbb44372b85cdc9d2d1f26d5"
+                                    alt="Arrow">
+                            </div>
+                        </div>
+                        <div class="scholarship-card scholarship-card-career">
+                            <div class="scholarship-card-title">Apex Career Services</div>
+                            <div class="scholarship-card-description">
+                                Tailored career assistance at every stage, partnering with industries<br>
+                                for placements and internships.
+                            </div>
+                            <div class="scholarship-card-link career-read-more">
+                                <div>Read More</div>
+                                <img src="https://api.builder.io/api/v1/image/assets/TEMP/aa6f68129229f2b71a09c52119c486dcf91f940c?placeholderIfAbsent=true&apiKey=4cce8622cbb44372b85cdc9d2d1f26d5"
+                                    alt="Arrow">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Adventure Section -->
+        <div class="adventure-section">
+            <div class="adventure-title">
+                <div class="adventure-title-your">YOUR APEX </div>
+                <div class="adventure-title-adventure">ADVENTURE</div>
+            </div>
+        </div>
+
+        <div class="adventure-grid">
+            <div class="adventure-row">
+                <div class="adventure-card adventure-card-gray">
+                    <img src="https://api.builder.io/api/v1/image/assets/TEMP/ba78a0e14f97dcdf6e10e4b735f8ccf595f0172f?placeholderIfAbsent=true&apiKey=4cce8622cbb44372b85cdc9d2d1f26d5"
+                        alt="Centers & Labs">
+                    <div class="adventure-card-content">
+                        <div class="adventure-card-title">Centers & Labs</div>
+                        <div class="adventure-card-description">
+                            Study at well-equipped labs<br>
+                            and learn from experts.
+                        </div>
+                        <div class="adventure-card-link">
+                            <div>Read More</div>
+                            <img src="https://api.builder.io/api/v1/image/assets/TEMP/23ad481297942cfd42a26fbdac8e93caf0368444?placeholderIfAbsent=true&apiKey=4cce8622cbb44372b85cdc9d2d1f26d5"
+                                alt="Arrow">
+                        </div>
+                    </div>
+                </div>
+                <div class="adventure-card adventure-card-red">
+                    <img src="https://api.builder.io/api/v1/image/assets/TEMP/cf0ee99711dc4d1fafe7536e5f95b186e3821597?placeholderIfAbsent=true&apiKey=4cce8622cbb44372b85cdc9d2d1f26d5"
+                        alt="International Exchange">
+                    <div class="adventure-card-content">
+                        <div class="adventure-card-title">
+                            International student<br>
+                            Exchange Program
+                        </div>
+                        <div class="adventure-card-description">
+                            Experience diverse culture with<br>
+                            International student <br>
+                            exchange program
+                        </div>
+                        <div class="adventure-card-link">
+                            <div>Read More</div>
+                            <img src="https://api.builder.io/api/v1/image/assets/TEMP/ac74b86722b71db5e5029dea1a85a96a5098bc5f?placeholderIfAbsent=true&apiKey=4cce8622cbb44372b85cdc9d2d1f26d5"
+                                alt="Arrow">
+                        </div>
+                    </div>
+                </div>
+                <div class="adventure-card adventure-card-gray">
+                    <img src="https://api.builder.io/api/v1/image/assets/TEMP/6820500c09e1f545d4b5b3ba284c0e3e00e53196?placeholderIfAbsent=true&apiKey=4cce8622cbb44372b85cdc9d2d1f26d5"
+                        alt="Student Clubs">
+                    <div class="adventure-card-content">
+                        <div class="adventure-card-title">Student Clubs</div>
+                        <div class="adventure-card-description">
+                            Witness the impact of student-led<br> clubs at Apex, where students<br> organize events &
+                            develop<br> invaluable leadership skills.
+                        </div>
+                        <div class="adventure-card-link">
+                            <div>Read More</div>
+                            <img src="https://api.builder.io/api/v1/image/assets/TEMP/45f140d6425763c04214f4c4fb1960b597b5bcd0?placeholderIfAbsent=true&apiKey=4cce8622cbb44372b85cdc9d2d1f26d5"
+                                alt="Arrow">
+                        </div>
+                    </div>
+                </div>
+                <div class="adventure-card adventure-card-red">
+                    <img src="https://api.builder.io/api/v1/image/assets/TEMP/b7a58edc5cd9cdc3e1d86717b11f0e3a66d5b035?placeholderIfAbsent=true&apiKey=4cce8622cbb44372b85cdc9d2d1f26d5"
+                        alt="Events & Activities">
+                    <div class="adventure-card-content">
+                        <div class="adventure-card-title">Events & Activities</div>
+                        <div class="adventure-card-description">
+                            Enjoy various fun events<br>
+                            organized by students.
+                        </div>
+                        <div class="adventure-card-link">
+                            <div>Read More</div>
+                            <img src="https://api.builder.io/api/v1/image/assets/TEMP/d3a3165648e89f70175fd61105bb1072886c8361?placeholderIfAbsent=true&apiKey=4cce8622cbb44372b85cdc9d2d1f26d5"
+                                alt="Arrow">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- University Partner Section -->
+        <div class="partner-section">
+            <div class="partner-row">
+                <div class="partner-info">
+                    <div class="partner-title">
+                        <div class="partner-title-university">UNIVERSITY</div>
+                        <div class="partner-title-partner">PARTNER</div>
+                    </div>
+                    <div class="partner-description">
+                        Pokhara University (PU), conceived in 1986 and established 1997 under the Pokhara University
+                        Act, is Nepal's third-ranked university. It aims to enhance access to higher education. The
+                        Prime Minister serves as Chancellor and the Minister of Education as Pro-Chancellor.
+                    </div>
+                </div>
+                <img src="https://api.builder.io/api/v1/image/assets/TEMP/f2ffc054aa7f231fc0f867c297a69f8d40d42704?placeholderIfAbsent=true&apiKey=4cce8622cbb44372b85cdc9d2d1f26d5"
+                    class="partner-image" alt="University Partner">
+            </div>
+        </div>
+
+        <!-- News Section -->
+        <div class="news-section">
+            <div class="news-title">
+                <div class="news-title-latest">LATEST</div>
+                <div class="news-title-news">NEWS AND EVENTS</div>
+            </div>
+            <div class="news-description">
+                Revisit your moments from our events
+            </div>
+        </div>
+
+        <div class="news-grid">
+            <div class="news-row">
+                <div class="news-card news-card-red">
+                    <div class="news-card-header"></div>
+                    <div
+                        style="display: flex; flex-direction: column; align-items: flex-start; padding: 1px; width: 100%;">
+                        <img src="https://api.builder.io/api/v1/image/assets/TEMP/f5ee0823dcbc14eccfc5a030fcf76b2a1461459f?placeholderIfAbsent=true&apiKey=4cce8622cbb44372b85cdc9d2d1f26d5"
+                            style="object-fit: contain; align-self: stretch; width: 100%; aspect-ratio: 1.26;"
+                            alt="News 1">
+                        <div style="display: flex; gap: 0.5rem; margin-top: 0.875rem; margin-left: 0.625rem;">
+                            <img src="https://api.builder.io/api/v1/image/assets/TEMP/7c59f35125bfb820c0edd54440ea16eefecb2924?placeholderIfAbsent=true&apiKey=4cce8622cbb44372b85cdc9d2d1f26d5"
+                                style="object-fit: contain; flex-shrink: 0; width: 1.5rem; aspect-ratio: 1;"
+                                alt="Calendar">
+                            <div style="flex-basis: auto;">August 29, 2025</div>
+                        </div>
+                        <div style="margin-top: 2rem; margin-left: 0.625rem;">
+                            Autumn Intake Registration<br>
+                            Open
+                        </div>
+                        <div style="margin-top: 1.5rem; font-size: 1rem; margin-left: 0.625rem;">
+                            Registration for autumn intake 2025<br>
+                            is now open for all <br>
+                            interested students.
+                        </div>
+                    </div>
+                </div>
+                <div class="news-card news-card-gray">
+                    <div class="news-card-header" style="z-index: 10;"></div>
+                    <img src="https://api.builder.io/api/v1/image/assets/TEMP/f42dbdb89ab074c1cb0ba6ae0ae23717bd8a084e?placeholderIfAbsent=true&apiKey=4cce8622cbb44372b85cdc9d2d1f26d5"
+                        style="object-fit: contain; width: 100%; aspect-ratio: 1.25;" alt="News 2">
+                    <div
+                        style="display: flex; flex-direction: column; align-items: flex-start; padding-right: 2.75rem; padding-left: 1.25rem; margin-top: 1.25rem; width: 100%;">
+                        <div style="display: flex; gap: 0.5rem; text-align: center;">
+                            <img src="https://api.builder.io/api/v1/image/assets/TEMP/7c59f35125bfb820c0edd54440ea16eefecb2924?placeholderIfAbsent=true&apiKey=4cce8622cbb44372b85cdc9d2d1f26d5"
+                                style="object-fit: contain; flex-shrink: 0; width: 1.5rem; aspect-ratio: 1;"
+                                alt="Calendar">
+                            <div style="flex-basis: auto;">June 26, 2025</div>
+                        </div>
+                        <div style="margin-top: 1.5rem;">Infrastructure Upgrade</div>
+                        <div style="align-self: stretch; margin-top: 3.5rem; font-size: 1rem;">
+                            Registration for autumn intake 2025<br>
+                            is now open for all <br>
+                            interested students.
+                        </div>
+                    </div>
+                </div>
+                <div class="news-card news-card-red">
+                    <div class="news-card-header"></div>
+                    <img src="https://api.builder.io/api/v1/image/assets/TEMP/e6d6c5118d5da21c987660d0a2c05a4888680c77?placeholderIfAbsent=true&apiKey=4cce8622cbb44372b85cdc9d2d1f26d5"
+                        style="object-fit: contain; width: 100%; aspect-ratio: 1.26;" alt="News 3">
+                    <div
+                        style="display: flex; flex-direction: column; align-items: flex-start; padding-right: 2.75rem; padding-left: 1.25rem; margin-top: 1rem; width: 100%;">
+                        <div style="display: flex; gap: 0.5rem; text-align: center;">
+                            <img src="https://api.builder.io/api/v1/image/assets/TEMP/7c59f35125bfb820c0edd54440ea16eefecb2924?placeholderIfAbsent=true&apiKey=4cce8622cbb44372b85cdc9d2d1f26d5"
+                                style="object-fit: contain; flex-shrink: 0; align-self: flex-start; width: 1.5rem; aspect-ratio: 1;"
+                                alt="Calendar">
+                            <div style="flex-basis: auto;">May 15, 2025</div>
+                        </div>
+                        <div style="margin-top: 1.5rem;">
+                            Apex Cultural Exchange<br>
+                            Program
+                        </div>
+                        <div style="align-self: stretch; margin-top: 2rem; font-size: 1rem;">
+                            Registration for autumn intake 2025<br>
+                            is now open for all <br>
+                            interested students.
+                        </div>
+                    </div>
+                </div>
+                <div class="news-card news-card-gray">
+                    <div class="news-card-header"></div>
+                    <img src="https://api.builder.io/api/v1/image/assets/TEMP/760fcbb08d7162b3de71784ecce069233ab2a248?placeholderIfAbsent=true&apiKey=4cce8622cbb44372b85cdc9d2d1f26d5"
+                        style="object-fit: contain; width: 100%; aspect-ratio: 1.19;" alt="News 4">
+                    <div
+                        style="display: flex; flex-direction: column; align-items: flex-start; padding-right: 3rem; padding-left: 0.75rem; width: 100%;">
+                        <div style="display: flex; gap: 0.5rem; text-align: center;">
+                            <img src="https://api.builder.io/api/v1/image/assets/TEMP/7c59f35125bfb820c0edd54440ea16eefecb2924?placeholderIfAbsent=true&apiKey=4cce8622cbb44372b85cdc9d2d1f26d5"
+                                style="object-fit: contain; flex-shrink: 0; width: 1.5rem; aspect-ratio: 1;"
+                                alt="Calendar">
+                            <div style="flex-basis: auto;">May 06, 2025</div>
+                        </div>
+                        <div style="margin-top: 1.25rem;">
+                            Apex College MBA Success<br>
+                            In Fall 2024
+                        </div>
+                        <div style="margin-top: 2.25rem; font-size: 1rem;">
+                            Registration for autumn intake 2025<br>
+                            is now open for all <br>
+                            interested students.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="news-btn">
+            <div>View All News & Events </div>
+            <img src="https://api.builder.io/api/v1/image/assets/TEMP/830a988f79df7e8dde3e65a4f1ab73661fa772c5?placeholderIfAbsent=true&apiKey=4cce8622cbb44372b85cdc9d2d1f26d5"
+                alt="Arrow">
+        </div>
+
+        <!-- Learning Partners Section -->
+        <div class="partners-section">
+            <div class="partners-title">
+                <div class="partners-title-our">OUR</div>
+                <div class="partners-title-learning">LEARNING PARTNERS</div>
+            </div>
+            <div class="partners-content">
+                <div class="partner-block partner-block-tech">
+                    <div class="partner-block-title">TECHNOLOGY</div>
+                    <div class="partner-block-subtitle">PARTNER</div>
+                    <img src="https://api.builder.io/api/v1/image/assets/TEMP/d4839758fb3c06da38790030115fece3bc32fc25?placeholderIfAbsent=true&apiKey=4cce8622cbb44372b85cdc9d2d1f26d5"
+                        style="aspect-ratio: 1.73; width: 360px;" alt="Technology Partner">
+                    <div class="partner-block-description">
+                        mySecondTeacher is a multiple award-winning academic platform developed in Nepal and used
+                        globally by students, parents and educators. It helps enhance academic experiences by delivering
+                        online lessons and resources, and managing assignments. It also provides real-time insights into
+                        students' learning behaviour, allowing teachers and parents to identify areas of improvement and
+                        address them promptly. This facilitates personalised attention and timely interventions, leading
+                        to better academic outcomes.
+                    </div>
+                </div>
+                <div class="partner-block partner-block-happen">
+                    <div class="partner-block-title">HAPPENINGNESS</div>
+                    <div class="partner-block-subtitle">PARTNER</div>
+                    <img src="https://api.builder.io/api/v1/image/assets/TEMP/c94e8620ed292ada69fe1bdef1594cbfdbebb217?placeholderIfAbsent=true&apiKey=4cce8622cbb44372b85cdc9d2d1f26d5"
+                        style="aspect-ratio: 1.7; width: 333px;" alt="Happeningness Partner">
+                    <div class="partner-block-description">
+                        ING Skill Academy is renowned for its transformative programmes and cutting-edge resources.
+                        Through workshops, webinars, and practical training, it addresses a wide range of educational
+                        needs, from skill enhancement to career initiation. Serving over 40,000 students from more than
+                        200 schools, it nurtures a vibrant learning environment complemented by on-site amenities and a
+                        strong community spirit.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Overview Section -->
+        <div class="overview-section">
+            <div class="overview-title">THE APEX</div>
+            <div class="overview-subtitle">OVERVIEW</div>
+            <div class="overview-divider"></div>
+            <div class="overview-gallery">
+                <div class="overview-row">
+                    <div class="overview-col-main">
+                        <div style="display: flex; gap: 1.25rem; margin-bottom: 1.25rem;">
+                            <img src="https://api.builder.io/api/v1/image/assets/TEMP/7e4c16d0525865a15c54672f68f6631187825b83?placeholderIfAbsent=true&apiKey=4cce8622cbb44372b85cdc9d2d1f26d5"
+                                class="overview-image" style="width: 50%; aspect-ratio: 1.83;" alt="Overview 1">
+                            <img src="https://api.builder.io/api/v1/image/assets/TEMP/44f1a1fe2b56009dcf78a6523e959fa6cc3f887f?placeholderIfAbsent=true&apiKey=4cce8622cbb44372b85cdc9d2d1f26d5"
+                                class="overview-image" style="width: 50%; aspect-ratio: 1.86;" alt="Overview 2">
+                        </div>
+                        <div style="display: flex; gap: 1.25rem;">
+                            <img src="https://api.builder.io/api/v1/image/assets/TEMP/9b1ae3a9ff6b1c94c41af6ebd9703f5190d72f56?placeholderIfAbsent=true&apiKey=4cce8622cbb44372b85cdc9d2d1f26d5"
+                                class="overview-image" style="width: 33.333%; aspect-ratio: 1.19;" alt="Overview 3">
+                            <img src="https://api.builder.io/api/v1/image/assets/TEMP/b2385aa9dbdbe6c852a2474ccd7836c6a35de4bd?placeholderIfAbsent=true&apiKey=4cce8622cbb44372b85cdc9d2d1f26d5"
+                                class="overview-image" style="width: 33.333%; aspect-ratio: 1.22;" alt="Overview 4">
+                            <img src="https://api.builder.io/api/v1/image/assets/TEMP/5a1b60f9e219d5f6a5df7f2a24b951fc055b4f41?placeholderIfAbsent=true&apiKey=4cce8622cbb44372b85cdc9d2d1f26d5"
+                                class="overview-image" style="width: 33.333%; aspect-ratio: 1.23;" alt="Overview 5">
+                        </div>
+                    </div>
+                    <div class="overview-col-side">
+                        <img src="https://api.builder.io/api/v1/image/assets/TEMP/b78c33f4fedcbf138974e8d5ec6d3e77f32b021b?placeholderIfAbsent=true&apiKey=4cce8622cbb44372b85cdc9d2d1f26d5"
+                            class="overview-image-tall" style="height: 547px;" alt="Overview Tall">
+                    </div>
+                </div>
+            </div>
+            <div class="overview-divider-bottom"></div>
+        </div>
+
+        <!-- Alumni Section -->
+        <div class="alumni-section">
+            <div class="alumni-title">
+                <div class="alumni-title-our">OUR</div>
+                <div class="alumni-title-alumni">ALUMNI</div>
+            </div>
+            <div class="alumni-content">
+                <img src="https://api.builder.io/api/v1/image/assets/TEMP/de92a93376368f57e11b6408b26b77fc18c5b11b?placeholderIfAbsent=true&apiKey=4cce8622cbb44372b85cdc9d2d1f26d5"
+                    class="alumni-bg" alt="Alumni Background">
+                <img src="https://api.builder.io/api/v1/image/assets/TEMP/ee0028ba44efd6f0dda984c19ed618fb36b91d0e?placeholderIfAbsent=true&apiKey=4cce8622cbb44372b85cdc9d2d1f26d5"
+                    class="alumni-icon-1" alt="Alumni Icon 1">
+                <img src="https://api.builder.io/api/v1/image/assets/TEMP/c32fb461941350719b180cfeb473126876ed2026?placeholderIfAbsent=true&apiKey=4cce8622cbb44372b85cdc9d2d1f26d5"
+                    class="alumni-icon-2" alt="Alumni Icon 2">
+            </div>
+            <img src="https://api.builder.io/api/v1/image/assets/TEMP/d8ae09e674f29ab6378b6cf10b7d5fcdd3df6805?placeholderIfAbsent=true&apiKey=4cce8622cbb44372b85cdc9d2d1f26d5"
+                class="alumni-logos" alt="Alumni Logos">
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div class="footer-row">
+                <div class="footer-col-left">
+                    <div class="footer-info">
+                        <div class="footer-main">
+                            <img src="https://api.builder.io/api/v1/image/assets/TEMP/5375ec6ff498e95252f63003281257d5a5777b73?placeholderIfAbsent=true&apiKey=4cce8622cbb44372b85cdc9d2d1f26d5"
+                                class="footer-logo" alt="Apex College Logo">
+                            <div class="footer-address">P.O. Box No.: 19691</div>
+                            <div class="footer-address">1261 Devkota Sadak</div>
+                            <div class="footer-address">Mid-Baneshwor, Kathmandu</div>
+                            <div class="footer-contact-btn">Contact Us</div>
+                            <div class="footer-contact-info">
+                                <a href="tel:+9774578841" style="text-decoration: underline; color: white;"
+                                    target="_blank">+977-4578841</a>,
+                                <a href="tel:+9779851079266" style="text-decoration: underline; color: white;"
+                                    target="_blank">9851079266</a>,
+                                <a href="tel:+9779801299922" style="text-decoration: underline; color: white;"
+                                    target="_blank">9801299922</a>
+                                <br><br>
+                                <a href="mailto:admissions@apexcollege.edu.np" style="text-decoration: underline; color: white;"
+                                    target="_blank">admissions@apexcollege.edu.np</a>
+                            </div>
+                        </div>
+                        <div class="footer-links">
+                            <div class="footer-links-title">Quick Links</div>
+                            <div class="footer-links-list">
+                                <a href="https://apexcollege.edu.np/our-programs" target="_blank">Our
+                                    Programs</a><br><br>
+                                <a href="https://pu.edu.np/" target="_blank">University Partner</a><br><br>
+                                <a href="https://pouexam.edu.np/?page_id=93190" target="_blank">PU Notice</a><br><br>
+                                <a href="https://ing.com.np/" target="_blank">About ING</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-col-right">
+                    <div class="footer-right-content">
+                        <div class="footer-right-row">
+                            <div class="footer-right-links">
+                                <a href="https://apexcollege.edu.np/apply-now" target="_blank">Admission</a><br><br>
+                                <a href="https://apexcollege.edu.np/news-and-updates" target="_blank">News and
+                                    Updates</a><br><br>
+                                <a href="https://apexcollege.edu.np/apex-career-services" target="_blank">Career at
+                                    Apex</a><br><br>
+                                <a href="https://apexcollege.edu.np/international-student-exchange-program"
+                                    target="_blank">International Scholarship</a>
+                            </div>
+                            <div class="footer-social">
+                                <div class="footer-social-title">FOLLOW US</div>
+                                <img src="https://api.builder.io/api/v1/image/assets/TEMP/de9b0cb41ceebde1e0dc71ea440f8a2ecbb82304?placeholderIfAbsent=true&apiKey=4cce8622cbb44372b85cdc9d2d1f26d5"
+                                    alt="Social Media">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-copyright">
+            Copyright ©2025 All rights reserved
+        </div>
+    </div>
+</body>
+
+</html>
